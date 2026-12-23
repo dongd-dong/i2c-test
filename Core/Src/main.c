@@ -345,14 +345,14 @@ int main(void)
 
 
 
-  position(0,0);
+  position(1,0);          //처음 시작하는 줄
 
   //Do wishes upon your nights reach your dreams with me?
 //  Help you wake up under morning ray yeah
 //  know you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your love all through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you All for you Girl, tell me what the tune now should be We'll sing it out our hearts, let me hear Ain't no need to speed it up, your love is just in time Synced with mine babe You ain't gotta worry bout none of my dreams no more You're right here, who is my dream at night So I'm praying again That nothing scares you at the moment you're alone When I hear your breath come through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you I'll do for you I'll be there where you layEvery night and other days Still beside your palms I'll be waiting for your call for you
 
 
-  char lyric[] = "now you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your lo";
+  char lyric[] = "Do wishes upon your nights reach your dreams with me? Help you wake up under morning ray yeah cause I know you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your love all through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you All for you Girl, tell me what the tune now should be We'll sing it out our hearts, let me hear Ain't no need to speed it up, your love is just in time Synced with mine babe You ain't gotta worry bout none of my dreams no more You're right here, who is my dream at night So I'm praying again That nothing scares you at the moment you're alone When I hear your breath come through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you I'll do for you I'll be there where you layEvery night and other days Still beside your palms I'll be waiting for your call for you";
 
 //  while(lyric != ' ')
 
@@ -361,14 +361,16 @@ int main(void)
   unsigned int lyric_num_sum = 0;
   unsigned int empty_space =16;
   unsigned int lyric_line_word_sum = 0;
-  unsigned int linechange = 0;
-
+  unsigned int linechange = 1;
+  unsigned char lift_lyric_save_spac[16];
+  unsigned int lift_lyric_save_spac_index = 0;
   unsigned char word_leng = 0;
 
   uint8_t width_len = 15;
 
 //  width_len - sizeof(lyric[])
-
+  for(int i = 0; i < 16; i++)
+	  lift_lyric_save_spac[i] = ' ';
 
 
   printf("================================노래 시작========================================\r\n\n");
@@ -398,6 +400,8 @@ int main(void)
 	  printf("===========공백에 단어가 안 들어갈 때===========\r\n\n");
 	  if(empty_space < word_leng)
 	  {
+		  printf("===========라인 확인===========\r\n\n");
+		  printf("라인 확인 : %d \r\n\n", linechange);
 //===========================줄 바꿈 ===================================
 		  printf("===========줄 바꿈===========\r\n\n");
 		  if(linechange == 0)
@@ -410,10 +414,76 @@ int main(void)
 			  linechange = 0;
 			  position(linechange,0);
 		  }
-//===========================줄 바꿈 ===================================
+//===========================아랫 문장 올려 출력 ==========================
+		  printf("=============아랫문장 올려출력===========\r\n\n");
 
+		  for(int i = 0; i < lift_lyric_save_spac_index; i++)
+		  {
+			  printf("아랫문장 올려출력 %d : %c \r\n\n", i, lift_lyric_save_spac[i]);
+			  lcd_write(lift_lyric_save_spac[i]);
+
+		  }
+//====================================================================
+
+
+//==========================나머지 공백 출력 ==========================
+		  int uplin_empty = (16 - lift_lyric_save_spac_index);
+
+		  if(uplin_empty > 0)
+		  {
+			  printf("나머지 공백 출력 %d \r\n\n", uplin_empty);
+
+			  printf("=============나머지 공백 출력============\r\n\n");
+			  for(int i = 0; i < uplin_empty ; i++)
+			  {
+				  printf("나머지 공백 출력 %d \r\n\n", i);
+				  lcd_write(' ');
+			  }
+		   }
+//==========================나머지 공백 출력 ==========================
+
+
+//========================== lift_lyric_save_spac 초기화==========================
+		  for(int i = 0; i < 16; i++)
+			  lift_lyric_save_spac[i] = ' ';
+//========================== lift_lyric_save_spac_index 초기화==========================
+		  lift_lyric_save_spac_index = 0;
+//====================================================================
+		  printf("===========라인 확인===========\r\n\n");
+		  printf("라인 확인 : %d \r\n\n", linechange);
+//=======================한줄 초기화================================
+//		  for(int i = 0; i < 16; i++)
+//		  {
+//			  lift_lyric_save_spac[i] = ' ';
+//		  }
+//=======================한줄 초기화================================
+
+//==========================줄 바꿈 ===================================
+		  printf("===========줄 바꿈===========\r\n\n");
+		  if(linechange == 0)
+		  {
+			  linechange = 1;
+			  position(linechange,0);
+		  }
+		  else
+		  {
+			  linechange = 0;
+			  position(linechange,0);
+		  }
+ //===========================줄 바꿈 ===================================
+ //========================== 한줄 클리어 ================================
+		  for(int i = 0; i < 16; i++)
+		  {
+
+			  lcd_write(' ');
+
+		  }
+
+//===========================맨 앞으로 돌아오기 ===================================
+		  position(linechange,0);
+ //====================================================================
 //===========================empty_space 16으로 초기화 =========================
-		  empty_space =16;
+		  empty_space = 16;
 		  printf("===========empty_space 16으로 초기화 ===========\r\n\n");
 		  printf("empty_space : %d\r\n\n", empty_space);
 
@@ -422,6 +492,13 @@ int main(void)
 		  for(int i = 0; i <= word_leng; i++)
 		  {
 			  lcd_write(lyric[lyric_num_sum]);                   //문자 출력
+
+
+			  lift_lyric_save_spac[lift_lyric_save_spac_index] = lyric[lyric_num_sum];
+
+			  lift_lyric_save_spac_index++;
+
+
 			  printf("===========줄 바꾸기전 문자상수 출력===========\r\n\n");
 			  printf("문자상수 출력 : %c\r\n\n", lyric[lyric_num_sum]);
 			  lyric_line_word_sum += sizeof(lyric[lyric_num_sum]);            // 가사의 인덱스의 사이즈를 sum에 계속 더한다.
@@ -442,6 +519,12 @@ int main(void)
 		  lyric_line_word_sum = 0;
 		  printf("lyric_line_word_sum : %d\r\n\n", lyric_line_word_sum);
 
+
+		  if(lyric[lyric_num_sum] == '\0')
+			  break;
+
+
+
 	  }
 //============================단어보다 길때 ===================================
 	  else
@@ -457,10 +540,24 @@ int main(void)
 				  lcd_write(lyric[lyric_num_sum]);
 				  printf("===========문자상수 출력===========\r\n\n");
 				  printf("문자상수 출력 : %c\r\n\n", lyric[lyric_num_sum]);
-//============================줄에서의 문장길이 상승 ===================================
+//============================ 줄에서의 문장길이 상승 ===================================
 				  lyric_line_word_sum += sizeof(lyric[lyric_num_sum]);            // 가사의 인덱스의 사이즈를 sum에 계속 더한다.
 				  printf("=========== 시1발 줄에서 문장 길이===========\r\n\n");
 				  printf("줄에서 문장 길이 : %d\r\n\n", lyric_line_word_sum);
+//============================한줄 저장 ===================================
+
+				  lift_lyric_save_spac[lift_lyric_save_spac_index] = lyric[lyric_num_sum];
+
+				  printf("=========== 한줄 저장===========\r\n\n");
+				  for(int i = 0; i < 16; i++)
+				  {
+					  printf("줄에 저장된거 %d : %c \r\n\n",i, lift_lyric_save_spac[i]);
+				  }
+			  	  printf("인덱스 확인 :%d  \r\n\n", lift_lyric_save_spac_index);
+				  lift_lyric_save_spac_index++;
+
+
+//=======================================================================
 				  lyric_num_sum++;                        //문자 상승
 				  printf("===========현재 문자상수 알려주는 인덱스===========\r\n\n");
 				  printf("현재 문자상수 알려주는 인덱스 : %d\r\n\n", lyric_num_sum);
@@ -469,9 +566,15 @@ int main(void)
 //============================문장이 끝나면 탈출 ===================================
 				  if(lyric[lyric_num_sum] == '\0')
 					  break;
+
+				  printf("===========라인 확인===========\r\n\n");
+				  printf("라인 확인 : %d \r\n\n", linechange);
 			  }
 			  empty_space -= word_leng;
 			  printf("===========for문 탈출확인 ===========\r\n\n");
+
+			  printf("===========라인 확인===========\r\n\n");
+			  printf("라인 확인 : %d \r\n\n", linechange);
 		  }
 	  }
 	  if(lyric[lyric_num_sum] == '\0')
