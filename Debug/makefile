@@ -60,8 +60,8 @@ all: main-build
 main-build: ic2_test.elf secondary-outputs
 
 # Tool invocations
-ic2_test.elf ic2_test.map: $(OBJS) $(USER_OBJS) D:\STM32CubeMX\workspace\ic2_test\STM32F429ZITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "ic2_test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\STM32CubeMX\workspace\ic2_test\STM32F429ZITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ic2_test.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+ic2_test.elf ic2_test.map: $(OBJS) $(USER_OBJS) D:\ST\STM32CubeIDE_2.3.0\STM32CubeIDE\git\i2c-test\ic2_test\STM32F429ZITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "ic2_test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"D:\ST\STM32CubeIDE_2.3.0\STM32CubeIDE\git\i2c-test\ic2_test\STM32F429ZITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ic2_test.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
