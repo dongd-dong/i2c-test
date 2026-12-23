@@ -349,12 +349,11 @@ int main(void)
 
   //Do wishes upon your nights reach your dreams with me?
 //  Help you wake up under morning ray yeah
-//  know you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your love all through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you All for you Girl, tell me what the tune now should be We'll sing it out our hearts, let me hear Ain't no need to speed it up, your love is just in time Synced with mine babe You ain't gotta worry bout none of my dreams no more You're right here, who is my dream at night So I'm praying again That nothing scares you at the moment you're alone When I hear your breath come through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you I'll do for you I'll be there where you layEvery night and other days Still beside your palms I'll be waiting for your call for you
+//  cause I know you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your love all through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you All for you Girl, tell me what the tune now should be We'll sing it out our hearts, let me hear Ain't no need to speed it up, your love is just in time Synced with mine babe You ain't gotta worry bout none of my dreams no more You're right here, who is my dream at night So I'm praying again That nothing scares you at the moment you're alone When I hear your breath come through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you I'll do for you I'll be there where you layEvery night and other days Still beside your palms I'll be waiting for your call for you
 
 
-  char lyric[] = "Do wishes upon your nights reach your dreams with me? Help you wake up under morning ray yeah cause I know you're the same every night, wishing to see Brightest lights on and through my heart enlightened by you Telling me your love all through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you All for you Girl, tell me what the tune now should be We'll sing it out our hearts, let me hear Ain't no need to speed it up, your love is just in time Synced with mine babe You ain't gotta worry bout none of my dreams no more You're right here, who is my dream at night So I'm praying again That nothing scares you at the moment you're alone When I hear your breath come through Late night calls You're what I dream of baby Close my eyes and here you come Smile like I do for you This can't be sympathy All the things you'd do for me Reciprocate my love It's to do everything for you I'll do for you I'll be there where you layEvery night and other days Still beside your palms I'll be waiting for your call for you";
-
-//  while(lyric != ' ')
+  char lyric[] = "Do wishes upon your nights reach your dreams with me? Help you wake up under";
+  //  while(lyric != ' ')
 
 
 
@@ -400,6 +399,14 @@ int main(void)
 	  printf("===========공백에 단어가 안 들어갈 때===========\r\n\n");
 	  if(empty_space < word_leng)
 	  {
+
+//==========================빈공간 공백출력===================================
+		  for(int i = 0; i < empty_space ; i++)
+		  {
+			  printf("나머지 공백 출력 %d \r\n\n", i);
+			  lcd_write(' ');
+		  }
+//====================================================================
 		  printf("===========라인 확인===========\r\n\n");
 		  printf("라인 확인 : %d \r\n\n", linechange);
 //===========================줄 바꿈 ===================================
@@ -451,13 +458,6 @@ int main(void)
 //====================================================================
 		  printf("===========라인 확인===========\r\n\n");
 		  printf("라인 확인 : %d \r\n\n", linechange);
-//=======================한줄 초기화================================
-//		  for(int i = 0; i < 16; i++)
-//		  {
-//			  lift_lyric_save_spac[i] = ' ';
-//		  }
-//=======================한줄 초기화================================
-
 //==========================줄 바꿈 ===================================
 		  printf("===========줄 바꿈===========\r\n\n");
 		  if(linechange == 0)
@@ -472,18 +472,18 @@ int main(void)
 		  }
  //===========================줄 바꿈 ===================================
  //========================== 한줄 클리어 ================================
-		  for(int i = 0; i < 16; i++)
-		  {
-
-			  lcd_write(' ');
-
-		  }
+//		  for(int i = 0; i < 16; i++)
+//		  {
+//
+//			  lcd_write(' ');
+//
+//		  }
 
 //===========================맨 앞으로 돌아오기 ===================================
 		  position(linechange,0);
  //====================================================================
 //===========================empty_space 16으로 초기화 =========================
-		  empty_space = 16;
+//		  empty_space = 16;
 		  printf("===========empty_space 16으로 초기화 ===========\r\n\n");
 		  printf("empty_space : %d\r\n\n", empty_space);
 
@@ -512,8 +512,21 @@ int main(void)
 			  if(lyric[lyric_num_sum] == '\0')
 				  break;
 		  }
+
+
+		  empty_space = 16;
 		  empty_space -= word_leng;                            //빈 문자공간수에 단어 수 빼기
 
+
+		  if(lyric[lyric_num_sum] == '\0')
+		  {
+			  for(int i = 0; i <= empty_space ; i++)
+			  {
+				  printf("나머지 공백 출력 %d \r\n\n", i);
+				  lcd_write(' ');
+			  }
+			  break;
+		  }
 //===========================줄에서 문장길이 으로 초기화 =========================
 		  printf("===========줄에서 문장길이 으로 초기화===========\r\n\n");
 		  lyric_line_word_sum = 0;
@@ -564,9 +577,16 @@ int main(void)
 				  printf("=========== ㅅ1ㅂ empty_space ===========\r\n\n");
 				  printf("empty_space : %d\r\n\n", empty_space);
 //============================문장이 끝나면 탈출 ===================================
+				  printf("===========문장이 끝나면 탈출 후 공백문자==========\r\n\n");
 				  if(lyric[lyric_num_sum] == '\0')
+				  {
+					  for(int i = 0; i < empty_space ; i++)
+					  {
+						  printf(" 문장 끝난 후 나머지 공백 출력 %d \r\n\n", i);
+						  lcd_write(' ');
+					  }
 					  break;
-
+				  }
 				  printf("===========라인 확인===========\r\n\n");
 				  printf("라인 확인 : %d \r\n\n", linechange);
 			  }
@@ -578,7 +598,14 @@ int main(void)
 		  }
 	  }
 	  if(lyric[lyric_num_sum] == '\0')
+	  {
+		  for(int i = 0; i < empty_space ; i++)
+		  {
+			  printf("나머지 공백 출력 %d \r\n\n", i);
+			  lcd_write(' ');
+		  }
 		  break;
+	  }
 	  word_leng = 0;     //단어길이 0으로 초기화
 	/* USER CODE BEGIN 3 */
 	}
